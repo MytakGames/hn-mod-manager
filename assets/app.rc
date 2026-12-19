@@ -1,0 +1,27 @@
+#include <winver.h>
+
+1 ICON "app.ico"
+// No RT_MANIFEST here: MinGW links its own default manifest (asInvoker) and two manifests clash.
+// Per-monitor DPI awareness is set at startup in main.cpp instead.
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     2,0,0,0
+PRODUCTVERSION  2,0,0,0
+FILEOS          0x40004L
+FILETYPE        0x1L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "FileDescription", "HN Mod Manager"
+            VALUE "FileVersion", "2.0.0"
+            VALUE "ProductName", "HN Mod Manager"
+            VALUE "ProductVersion", "2.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

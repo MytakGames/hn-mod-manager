@@ -1,0 +1,268 @@
+{
+  "_meta": {
+    "name": "Italiano"
+  },
+  "app": {
+    "subtitle": "Mod di Hello Neighbor",
+    "version": "Versione {version}"
+  },
+  "nav": {
+    "section": "LIBRERIA",
+    "mods": "Le mie mod",
+    "installs": "Installazioni",
+    "settings": "Impostazioni"
+  },
+  "sidebar": {
+    "ready": "PRONTO A GIOCARE"
+  },
+  "store": {
+    "manual": "Cartella manuale"
+  },
+  "action": {
+    "add": "Aggiungi",
+    "add_folder": "Aggiungi cartella",
+    "add_mod": "Aggiungi mod",
+    "cancel": "Annulla",
+    "choose_folder": "Scegli cartella",
+    "install": "Installa",
+    "install_more": "Installa…",
+    "more": "Altre azioni",
+    "open": "Apri",
+    "open_folder": "Apri cartella",
+    "play": "Avvia gioco",
+    "refresh": "Aggiorna stato",
+    "remove": "Rimuovi",
+    "restore": "Ripristina",
+    "search_again": "Cerca di nuovo",
+    "subscribe": "Iscriviti",
+    "update": "Aggiorna",
+    "workshop": "Workshop",
+    "details": "Dettagli",
+    "close": "Chiudi"
+  },
+  "hero": {
+    "label": "GIOCO SELEZIONATO",
+    "installed": "installate",
+    "running": "In esecuzione",
+    "not_found": "Gioco non trovato",
+    "not_found_body": "Non ho trovato Hello Neighbor su Steam né su Epic Games. Scegli tu la cartella del gioco."
+  },
+  "filter": {
+    "all": "Tutte",
+    "installed": "Installate",
+    "missing": "Da installare"
+  },
+  "mods": {
+    "title": "Le mie mod",
+    "subtitle": "Le tue mod del Workshop e il loro stato nel gioco selezionato.",
+    "search_hint": "Cerca una mod…",
+    "busy": "Attendere…",
+    "by": "di {author}",
+    "no_description": "Nessuna descrizione.",
+    "empty_title": "Nessuna mod nell'elenco",
+    "empty_body": "Usa \"Aggiungi mod\" e incolla il link del Workshop.",
+    "empty_filter": "Nessuna mod qui",
+    "empty_filter_body": "Cambia filtro o cancella la ricerca."
+  },
+  "state": {
+    "installed_workshop": "Installata · Workshop",
+    "installed_mods": "Installata",
+    "installed_paks": "Installata · ~mods",
+    "not_subscribed": "Non iscritto",
+    "missing": "Non installata",
+    "update": "Aggiornamento disponibile",
+    "no_game": "Gioco non trovato"
+  },
+  "install": {
+    "from_workshop_tip": "Copia la mod dalla versione Steam Workshop già scaricata su questo PC."
+  },
+  "menu": {
+    "open_steam": "Apri il Workshop in Steam",
+    "open_browser": "Apri nel browser",
+    "copy_id": "Copia ID",
+    "open_folder": "Apri la cartella della mod",
+    "reinstall_workshop": "Reinstalla dalla copia Steam",
+    "install_folder": "Installa da cartella…",
+    "install_zip": "Installa da file .zip…",
+    "install_pak": "Installa da file .pak…",
+    "unsubscribe": "Annulla iscrizione…",
+    "forget": "Togli dall'elenco"
+  },
+  "others": {
+    "title": "Altre mod nella cartella Mods ({count})",
+    "subtitle": "non sono nel tuo elenco"
+  },
+  "installs": {
+    "title": "Installazioni",
+    "subtitle": "Le copie di Hello Neighbor trovate su questo PC.",
+    "in_use": "In uso",
+    "use": "Usa questa",
+    "forget": "Dimentica questa cartella",
+    "mods_count": "Cartella Mods: {count}",
+    "workshop_count": "Workshop: {count}",
+    "how_title": "COME FUNZIONA",
+    "how_steam_title": "Steam",
+    "how_steam": "Le mod arrivano dal Workshop: premi Iscriviti, Steam le scarica e lo stato si aggiorna da solo.",
+    "how_epic_title": "Epic Games",
+    "how_epic": "La mod viene copiata intera in HelloNeighbor\\Mods. Se hai anche la versione Steam, basta un clic.",
+    "how_manual_title": "Cartella manuale",
+    "how_manual": "Per copie del gioco fuori dagli store: funziona come Epic, scegli la cartella che contiene HelloNeighbor."
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "subtitle": "Personalizza HN Mod Manager.",
+    "general": "GENERALE",
+    "appearance": "ASPETTO",
+    "data": "DATI",
+    "about": "INFORMAZIONI",
+    "language": "Lingua",
+    "language_desc": "Lingua dell'interfaccia. Cambia subito.",
+    "preferred": "Installazione preferita",
+    "preferred_desc": "Quale copia del gioco usare all'avvio se ne trovo più di una.",
+    "store_auto": "Automatica",
+    "auto_refresh": "Aggiorna lo stato da solo",
+    "auto_refresh_desc": "Controlla ogni pochi secondi i download di Steam e le cartelle.",
+    "close_on_launch": "Chiudi dopo l'avvio del gioco",
+    "close_on_launch_desc": "Il mod manager si chiude quando avvii Hello Neighbor.",
+    "confirm_remove": "Conferma prima di rimuovere",
+    "confirm_remove_desc": "Chiede conferma prima di spostare una mod nel Cestino.",
+    "accent": "Colore principale",
+    "animations": "Animazioni",
+    "animations_desc": "Transizioni e effetti al passaggio del mouse.",
+    "compact": "Schede compatte",
+    "compact_desc": "Mostra più mod per schermata, senza descrizione.",
+    "data_folder": "Cartella dati",
+    "restore": "Ripristina l'elenco",
+    "restore_desc": "Rimette nell'elenco le mod predefinite che hai tolto.",
+    "about_body": "Gestore delle mod di Hello Neighbor per Steam ed Epic Games. Non affiliato con tinyBuild o Dynamic Pixels. Le mod rimosse vanno nel Cestino e si possono recuperare.",
+    "translate": "Traduci le descrizioni",
+    "translate_desc": "Mostra in italiano le descrizioni del Workshop tradotte e incluse nel manager. Sul Workshop restano invariate."
+  },
+  "accent": {
+    "blue": "Blu notte",
+    "violet": "Viola neon",
+    "amber": "Tramonto",
+    "green": "Smeraldo",
+    "red": "Fuoco",
+    "cyan": "Oceano"
+  },
+  "add": {
+    "title": "Aggiungi una mod",
+    "subtitle": "Incolla il link della pagina Workshop o il suo ID.",
+    "link": "LINK O ID DEL WORKSHOP",
+    "name": "NOME (FACOLTATIVO)",
+    "name_hint": "Vuoto: uso il titolo del Workshop",
+    "found_id": "ID trovato: {id}",
+    "bad_id": "Non trovo un ID valido"
+  },
+  "confirm": {
+    "remove_title": "Rimuovere {name}?",
+    "remove_body": "La mod verrà spostata nel Cestino:\n{path}",
+    "forget_title": "Togliere {name} dall'elenco?",
+    "forget_body": "I file installati non vengono toccati. Puoi riaggiungerla quando vuoi."
+  },
+  "pick": {
+    "game_folder": "Scegli la cartella di Hello Neighbor",
+    "mod_folder": "Scegli la cartella della mod (quella con il file .uplugin)",
+    "zip": "Scegli il file .zip della mod",
+    "pak": "Scegli i file .pak della mod"
+  },
+  "toast": {
+    "no_game": "Hello Neighbor non trovato. Scegli la cartella del gioco.",
+    "found_installs": {
+      "one": "Trovata 1 installazione del gioco.",
+      "other": "Trovate {count} installazioni del gioco."
+    },
+    "using": "Ora uso la copia {store}.",
+    "launching": "Avvio di Hello Neighbor ({store})…",
+    "launch_failed": "Non riesco ad avviare il gioco.",
+    "launch_no_exe": "Non trovo HelloNeighbor.exe in quella cartella.",
+    "game_running": "Chiudi Hello Neighbor prima di installare o rimuovere mod: il gioco blocca i suoi file.",
+    "busy": "Aspetta che finisca l'operazione in corso.",
+    "installed": "Mod installata nella cartella Mods.",
+    "updated": "Mod aggiornata.",
+    "removed": "Mod spostata nel Cestino.",
+    "subscribe_hint": "Premi \"Iscriviti\" su Steam: lo stato cambia da solo quando il download finisce.",
+    "unsubscribe_hint": "Premi \"Annulla iscrizione\" nella pagina che si è aperta in Steam.",
+    "copied": "ID {id} copiato.",
+    "added": "{name} aggiunta all'elenco.",
+    "already_listed": "Questa mod è già nell'elenco.",
+    "forgotten": "{name} tolta dall'elenco.",
+    "language": "Lingua cambiata.",
+    "restored": {
+      "one": "Rimessa 1 mod nell'elenco.",
+      "other": "Rimesse {count} mod nell'elenco."
+    },
+    "restored_none": "L'elenco ha già tutte le mod predefinite.",
+    "not_game_folder": "Quella cartella non contiene Hello Neighbor (manca la sottocartella HelloNeighbor).",
+    "folder_known": "Questa cartella è già nell'elenco.",
+    "folder_added": "Cartella aggiunta e selezionata."
+  },
+  "error": {
+    "copy": "Copia non riuscita: {detail}",
+    "no_plugin": "In quella cartella non c'è una mod (manca il file .uplugin).",
+    "zip": "Non riesco ad aprire {detail}.",
+    "no_pak": "Non ho trovato file .pak nella mod.",
+    "remove": "Non riesco a rimuovere {detail}. Il gioco è aperto?"
+  },
+  "ws": {
+    "unavailable": "Non più disponibile sul Workshop",
+    "loading": "Scarico i dati dal Workshop di Steam…",
+    "no_data": "Dati del Workshop non ancora scaricati.",
+    "offline": "Steam non risponde: mostro i dati del Workshop salvati.",
+    "subscribers": "Iscritti",
+    "favorites": "Preferiti",
+    "views": "Visite",
+    "size": "Dimensione",
+    "created": "Pubblicata",
+    "updated": "Aggiornata",
+    "version": "Versione installata",
+    "description": "DESCRIZIONE DAL WORKSHOP",
+    "translated": "Tradotta in italiano",
+    "original": "Testo originale",
+    "show_original": "Mostra originale",
+    "show_translation": "Mostra traduzione"
+  },
+  "workshop_text": {
+    "3562040780": {
+      "source": "7b7d91e20d13a45d",
+      "text": "Questa è una versione rimasterizzata del Test Field.\nOra la porta principale si apre con una chiave che si trova in camera da letto.\nLa porta del seminterrato ora si apre con la tessera magnetica e nel bagno adesso c'è una cosa...\n\nEntra nel Discord: https://discord.gg/DfzXnqYzNA"
+    },
+    "3682008684": {
+      "source": "07e70ee5127bf3f6",
+      "text": "È una mod di Hello Neighbor in cui sei tu in casa del Vicino e il Vicino è in casa tua: ti ha rubato tutte le chiavi di casa. Tuo fratello e tuo padre non fanno niente per proteggerti, così vai a riprenderti le chiavi a casa sua e scendi nel seminterrato, ma svieni... e quando ti risvegli succede qualcosa............\n\nEntra nel Discord: https://discord.gg/DfzXnqYzNA"
+    },
+    "3722678441": {
+      "source": "d28fe842fa41b725",
+      "text": "Test Field Remaster 2\n\nIl remake della mod Test Field Remaster\n\nEntra nel Discord: https://discord.gg/DfzXnqYzNA"
+    },
+    "3724738958": {
+      "source": "e72bc955c8e619ea",
+      "text": "Una mod che sostituisce la musica dell'inseguimento del Vicino con la canzone \"Get Out\" dei DAgames\n\nEntra nel Discord: https://discord.gg/DfzXnqYzNA"
+    },
+    "3725444386": {
+      "source": "dad59480afd5fdfa",
+      "text": "Stupid 2, la vendetta del Vicino\n\nGioca il seguito di Stupid! Ora con un gameplay migliore!\n\nEntra nel Discord: https://discord.gg/DfzXnqYzNA"
+    },
+    "3726044351": {
+      "source": "247c02a60ca1e776",
+      "text": "Il Vicino in versione Rec Room\n\nAddio Rec Room...\n\nEntra nel Discord: https://discord.gg/DfzXnqYzNA"
+    },
+    "3729216096": {
+      "source": "a2ec066e8442682c",
+      "text": "Una mod che sostituisce la musica dell'inseguimento del Vicino con quella della vecchia grafica (dell'Alpha 1 / pre-alpha)\n\nEntra nel Discord: https://discord.gg/DfzXnqYzNA"
+    },
+    "3765830901": {
+      "source": "ccefffc28bffa54d",
+      "text": "Una mod che sostituisce la musica dell'inseguimento del Vicino con quella dell'Alpha 2: puoi scegliere quella originale o quella del seminterrato\n\nEntra nel Discord: https://discord.gg/DfzXnqYzNA"
+    },
+    "3817248264": {
+      "source": "0d6d8b547df44b7d",
+      "text": "Questa mod porta il blueprint car_drive nell'Atto 1, con diversi miglioramenti (davvero tanti).\nFunziona in tutti gli atti e solo con la tastiera.\nComandi:\nFreccia su: avanti\nFreccia giù: indietro\nFreccia sinistra: sinistra\nFreccia destra: destra\n8: sali in macchina\n9: rimetti a posto il veicolo\nH: clacson (il Vicino prova a cercarti)\n\nEntra nel Discord: https://discord.gg/DfzXnqYzNA"
+    },
+    "3839839035": {
+      "source": "3ebb0072fc603c38",
+      "text": "Fai un video o una live con questa mod? Citami (MytakGames / dotBL0t) nella descrizione, grazie!\n\nSostienimi\n\nSe ti piacciono le mie mod, puoi sostenermi su Ko-fi: ko-fi.com/mytakgames\n\nNeighbor Streamer — il Vicino è IN DIRETTA!\n\nIl Vicino è diventato un content creator. Mentre cerchi di entrare in casa sua, lui è in diretta dalla sua postazione da gaming in camera da letto, con chat, spettatori, donazioni e facecam in tempo reale. Anche la sua chat ti tiene d'occhio... e fa la spia.\n\nCaratteristiche\n• Overlay della live sul tuo schermo: indicatore LIVE, contatore degli spettatori, chat finta che scorre e avvisi delle donazioni.\n• Facecam in tempo reale: una telecamera dal vivo sulla faccia del Vicino, mostrata nell'overlay e sul suo monitor.\n• Postazione da gaming in camera da letto: scrivania modellata su misura, PC con luci RGB, monitor con webcam, microfono e cuffie RGB.\n• Il monitor funziona: mostra una scena di Hello Neighbor in pixel art più l'overlay della live, aggiornati in diretta.\n• Cuffie in testa: quando è seduto al PC porta le cuffie. Quando si alza, se le toglie.\n• La chat reagisce a quello che fai: nasconderti in un armadio, sotto il letto, dietro una scatola, rompere una finestra, salire su una scala, scivolare su una banana, trappole, farti prendere... la chat vede tutto e il Vicino ne parla con loro.\n• \"Chat, c'è qualcuno in casa?\" — quando entri, la chat dà l'allarme: lui molla la live e viene a cercarti. Quando le acque si calmano torna al PC e riparte in diretta.\n\nRichieste con donazione (19 azioni)\n\nOgni tanto uno spettatore fa una donazione e chiede qualcosa, e il Vicino lo fa davvero nel gioco:\n• Balletto / balletto della vittoria\n• Salta 3 volte\n• Vai a controllare il giardino\n• Verso del corvo\n• Girati (\"c'è qualcuno dietro di te!\")\n• Pausa spuntino in cucina\n• Togliti le cuffie e ascolta la casa\n• Vai a letto\n• Corri più veloce che puoi\n• Salto mortale all'indietro\n• Gira come una trottola\n• Diventa gigante\n• Diventa minuscolo\n• Rallentatore\n• Super salto\n• Guarda la TV in salotto\n• Vai a cercare il ragazzo\n• Sfida della statua\n• Relax sul divano\n\nAlcune richieste lo allontanano dal PC: il momento perfetto per intrufolarti!\n\nCome si gioca\n• Iscriviti, attiva la mod in Hello Neighbor e gioca l'Atto 1.\n• Dopo l'intro il Vicino va al PC in camera da letto e inizia la live.\n• Sfrutta le donazioni e la chat per scegliere il momento giusto... e non farti vedere.\n\nNote\n• Per ora la postazione da streaming c'è solo nell'Atto 1.\n• Tutti i nomi, i messaggi e le donazioni della chat sono finti e generati nel gioco.\n\nGoditi la live, e non dimenticare di mettere like e iscriverti!\n\nEntra nel Discord: https://discord.gg/DfzXnqYzNA\n\nCrediti\n\nModello del terreno innevato: \"Ground Snow 1\" di Alex Fedorov (avarice999) su Sketchfab, con licenza CC BY 4.0. Modificato per la mod (ritagliato, ridotto e schiarito)."
+    }
+  }
+}

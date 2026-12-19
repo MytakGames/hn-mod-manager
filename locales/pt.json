@@ -1,0 +1,226 @@
+{
+  "_meta": {
+    "name": "Português"
+  },
+  "app": {
+    "subtitle": "Mods de Hello Neighbor",
+    "version": "Versão {version}"
+  },
+  "nav": {
+    "section": "BIBLIOTECA",
+    "mods": "Meus mods",
+    "installs": "Instalações",
+    "settings": "Configurações"
+  },
+  "sidebar": {
+    "ready": "PRONTO PARA JOGAR"
+  },
+  "store": {
+    "manual": "Pasta manual"
+  },
+  "action": {
+    "add": "Adicionar",
+    "add_folder": "Adicionar pasta",
+    "add_mod": "Adicionar mod",
+    "cancel": "Cancelar",
+    "choose_folder": "Escolher pasta",
+    "install": "Instalar",
+    "install_more": "Instalar…",
+    "more": "Mais ações",
+    "open": "Abrir",
+    "open_folder": "Abrir pasta",
+    "play": "Jogar",
+    "refresh": "Atualizar estado",
+    "remove": "Remover",
+    "restore": "Restaurar",
+    "search_again": "Procurar de novo",
+    "subscribe": "Inscrever-se",
+    "update": "Atualizar",
+    "workshop": "Workshop",
+    "details": "Detalhes",
+    "close": "Fechar"
+  },
+  "hero": {
+    "label": "JOGO SELECIONADO",
+    "installed": "instalados",
+    "running": "Em execução",
+    "not_found": "Jogo não encontrado",
+    "not_found_body": "Hello Neighbor não foi encontrado na Steam nem na Epic Games. Escolha você a pasta do jogo."
+  },
+  "filter": {
+    "all": "Todos",
+    "installed": "Instalados",
+    "missing": "A instalar"
+  },
+  "mods": {
+    "title": "Meus mods",
+    "subtitle": "Seus mods do Workshop e o estado deles no jogo selecionado.",
+    "search_hint": "Procurar um mod…",
+    "busy": "Aguarde…",
+    "by": "por {author}",
+    "no_description": "Sem descrição.",
+    "empty_title": "Nenhum mod na lista",
+    "empty_body": "Use \"Adicionar mod\" e cole o link do Workshop.",
+    "empty_filter": "Nenhum mod aqui",
+    "empty_filter_body": "Mude o filtro ou limpe a pesquisa."
+  },
+  "state": {
+    "installed_workshop": "Instalado · Workshop",
+    "installed_mods": "Instalado",
+    "installed_paks": "Instalado · ~mods",
+    "not_subscribed": "Não inscrito",
+    "missing": "Não instalado",
+    "update": "Atualização disponível",
+    "no_game": "Jogo não encontrado"
+  },
+  "install": {
+    "from_workshop_tip": "Copia o mod do download do Steam Workshop que já está neste PC."
+  },
+  "menu": {
+    "open_steam": "Abrir o Workshop na Steam",
+    "open_browser": "Abrir no navegador",
+    "copy_id": "Copiar ID",
+    "open_folder": "Abrir a pasta do mod",
+    "reinstall_workshop": "Reinstalar da cópia da Steam",
+    "install_folder": "Instalar de uma pasta…",
+    "install_zip": "Instalar de um arquivo .zip…",
+    "install_pak": "Instalar de arquivos .pak…",
+    "unsubscribe": "Cancelar inscrição…",
+    "forget": "Tirar da lista"
+  },
+  "others": {
+    "title": "Outros mods na pasta Mods ({count})",
+    "subtitle": "fora da sua lista"
+  },
+  "installs": {
+    "title": "Instalações",
+    "subtitle": "As cópias de Hello Neighbor encontradas neste PC.",
+    "in_use": "Em uso",
+    "use": "Usar esta",
+    "forget": "Esquecer esta pasta",
+    "mods_count": "Pasta Mods: {count}",
+    "workshop_count": "Workshop: {count}",
+    "how_title": "COMO FUNCIONA",
+    "how_steam_title": "Steam",
+    "how_steam": "Os mods vêm do Workshop: aperte Inscrever-se, a Steam baixa e o estado se atualiza sozinho.",
+    "how_epic_title": "Epic Games",
+    "how_epic": "O mod inteiro é copiado para HelloNeighbor\\Mods. Se você também tem a versão da Steam, basta um clique.",
+    "how_manual_title": "Pasta manual",
+    "how_manual": "Para cópias do jogo fora das lojas: funciona como a Epic, escolha a pasta que contém HelloNeighbor."
+  },
+  "settings": {
+    "title": "Configurações",
+    "subtitle": "Deixe o HN Mod Manager do seu jeito.",
+    "general": "GERAL",
+    "appearance": "APARÊNCIA",
+    "data": "DADOS",
+    "about": "SOBRE",
+    "language": "Idioma",
+    "language_desc": "Idioma da interface. Vale na hora.",
+    "preferred": "Instalação preferida",
+    "preferred_desc": "Qual cópia do jogo usar ao abrir quando houver mais de uma.",
+    "store_auto": "Automática",
+    "auto_refresh": "Atualizar o estado automaticamente",
+    "auto_refresh_desc": "Verifica os downloads da Steam e as pastas a cada poucos segundos.",
+    "close_on_launch": "Fechar ao iniciar o jogo",
+    "close_on_launch_desc": "O gerenciador fecha quando você inicia Hello Neighbor.",
+    "confirm_remove": "Confirmar antes de remover",
+    "confirm_remove_desc": "Pergunta antes de mandar um mod para a Lixeira.",
+    "accent": "Cor de destaque",
+    "animations": "Animações",
+    "animations_desc": "Transições e efeitos ao passar o mouse.",
+    "compact": "Cartões compactos",
+    "compact_desc": "Mostra mais mods por tela, sem a descrição.",
+    "data_folder": "Pasta de dados",
+    "restore": "Restaurar a lista",
+    "restore_desc": "Devolve os mods padrão que você tirou da lista.",
+    "about_body": "Gerenciador de mods para Hello Neighbor na Steam e na Epic Games. Sem vínculo com a tinyBuild ou a Dynamic Pixels. Mods removidos vão para a Lixeira e podem ser recuperados.",
+    "translate": "Traduzir descrições",
+    "translate_desc": "Mostra as descrições do Workshop traduzidas no idioma do gerenciador, quando há uma tradução incluída. No Workshop elas não mudam."
+  },
+  "accent": {
+    "blue": "Azul noite",
+    "violet": "Violeta neon",
+    "amber": "Pôr do sol",
+    "green": "Esmeralda",
+    "red": "Fogo",
+    "cyan": "Oceano"
+  },
+  "add": {
+    "title": "Adicionar um mod",
+    "subtitle": "Cole o link da página do Workshop ou o ID.",
+    "link": "LINK OU ID DO WORKSHOP",
+    "name": "NOME (OPCIONAL)",
+    "name_hint": "Vazio: usa o título do Workshop",
+    "found_id": "ID encontrado: {id}",
+    "bad_id": "Nenhum ID válido encontrado"
+  },
+  "confirm": {
+    "remove_title": "Remover {name}?",
+    "remove_body": "O mod será movido para a Lixeira:\n{path}",
+    "forget_title": "Tirar {name} da lista?",
+    "forget_body": "Os arquivos instalados não são tocados. Você pode adicioná-lo de novo quando quiser."
+  },
+  "pick": {
+    "game_folder": "Escolha a pasta de Hello Neighbor",
+    "mod_folder": "Escolha a pasta do mod (a que tem o arquivo .uplugin)",
+    "zip": "Escolha o arquivo .zip do mod",
+    "pak": "Escolha os arquivos .pak do mod"
+  },
+  "toast": {
+    "no_game": "Hello Neighbor não encontrado. Escolha a pasta do jogo.",
+    "found_installs": {
+      "one": "1 instalação do jogo encontrada.",
+      "other": "{count} instalações do jogo encontradas."
+    },
+    "using": "Usando agora a cópia da {store}.",
+    "launching": "Iniciando Hello Neighbor ({store})…",
+    "launch_failed": "Não foi possível iniciar o jogo.",
+    "launch_no_exe": "HelloNeighbor.exe não está nessa pasta.",
+    "game_running": "Feche Hello Neighbor antes de instalar ou remover mods: o jogo bloqueia os arquivos.",
+    "busy": "Aguarde a operação atual terminar.",
+    "installed": "Mod instalado na pasta Mods.",
+    "updated": "Mod atualizado.",
+    "removed": "Mod movido para a Lixeira.",
+    "subscribe_hint": "Aperte \"Inscrever-se\" na Steam: o estado muda sozinho quando o download terminar.",
+    "unsubscribe_hint": "Aperte \"Cancelar inscrição\" na página aberta na Steam.",
+    "copied": "ID {id} copiado.",
+    "added": "{name} adicionado à lista.",
+    "already_listed": "Este mod já está na lista.",
+    "forgotten": "{name} tirado da lista.",
+    "language": "Idioma alterado.",
+    "restored": {
+      "one": "1 mod voltou para a lista.",
+      "other": "{count} mods voltaram para a lista."
+    },
+    "restored_none": "A lista já tem todos os mods padrão.",
+    "not_game_folder": "Essa pasta não contém Hello Neighbor (falta a subpasta HelloNeighbor).",
+    "folder_known": "Esta pasta já está na lista.",
+    "folder_added": "Pasta adicionada e selecionada."
+  },
+  "error": {
+    "copy": "Falha ao copiar: {detail}",
+    "no_plugin": "Essa pasta não contém nenhum mod (falta o arquivo .uplugin).",
+    "zip": "Não foi possível abrir {detail}.",
+    "no_pak": "Nenhum arquivo .pak encontrado no mod.",
+    "remove": "Não foi possível remover {detail}. O jogo está aberto?"
+  },
+  "ws": {
+    "unavailable": "Não está mais disponível no Workshop",
+    "loading": "Baixando dados do Workshop da Steam…",
+    "no_data": "Dados do Workshop ainda não baixados.",
+    "offline": "A Steam não responde: mostrando os dados do Workshop salvos.",
+    "subscribers": "Inscritos",
+    "favorites": "Favoritos",
+    "views": "Visualizações",
+    "size": "Tamanho",
+    "created": "Publicado",
+    "updated": "Atualizado",
+    "version": "Versão instalada",
+    "description": "DESCRIÇÃO DO WORKSHOP",
+    "translated": "Traduzida",
+    "original": "Texto original",
+    "show_original": "Ver original",
+    "show_translation": "Ver tradução"
+  }
+}
