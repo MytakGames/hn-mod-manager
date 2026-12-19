@@ -136,7 +136,9 @@
     "restore_desc": "Devolve os mods padrão que você tirou da lista.",
     "about_body": "Gerenciador de mods para Hello Neighbor na Steam e na Epic Games. Sem vínculo com a tinyBuild ou a Dynamic Pixels. Mods removidos vão para a Lixeira e podem ser recuperados.",
     "translate": "Traduzir descrições",
-    "translate_desc": "Mostra as descrições do Workshop traduzidas no idioma do gerenciador, quando há uma tradução incluída. No Workshop elas não mudam."
+    "translate_desc": "Mostra as descrições do Workshop traduzidas no idioma do gerenciador, quando há uma tradução incluída. No Workshop elas não mudam.",
+    "updates": "Atualizações automáticas",
+    "updates_desc": "Ao iniciar, verifica no GitHub se há uma nova versão do gerenciador."
   },
   "accent": {
     "blue": "Azul noite",
@@ -203,7 +205,10 @@
     "no_plugin": "Essa pasta não contém nenhum mod (falta o arquivo .uplugin).",
     "zip": "Não foi possível abrir {detail}.",
     "no_pak": "Nenhum arquivo .pak encontrado no mod.",
-    "remove": "Não foi possível remover {detail}. O jogo está aberto?"
+    "remove": "Não foi possível remover {detail}. O jogo está aberto?",
+    "update_download": "Não foi possível baixar a atualização: verifique a conexão",
+    "update_verify": "A atualização baixada não é válida e não foi instalada",
+    "update_write": "Não é possível gravar na pasta do programa ({detail}): baixe a nova versão no GitHub"
   },
   "ws": {
     "unavailable": "Não está mais disponível no Workshop",
@@ -222,5 +227,18 @@
     "original": "Texto original",
     "show_original": "Ver original",
     "show_translation": "Ver tradução"
+  },
+  "update": {
+    "available_title": "Nova versão disponível",
+    "install": "Atualizar e reiniciar",
+    "downloading": "Baixando…",
+    "whats_new": "Novidades",
+    "check": "Procurar atualizações",
+    "checking": "Verificando…",
+    "up_to_date": "Você tem a versão mais recente",
+    "offline": "Não foi possível procurar atualizações: verifique a conexão",
+    "toast": "Versão {version} disponível",
+    "done": "Atualizado para a versão {version}",
+    "restart": "Atualização instalada: abra o HN Mod Manager de novo para usá-la"
   }
 }

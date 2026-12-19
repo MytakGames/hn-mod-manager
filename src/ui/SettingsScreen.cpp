@@ -52,6 +52,12 @@ void App::drawSettingsPage() {
                [&] { changed |= toggle("##close", &settings_.closeOnLaunch); });
     settingRow(ico::Delete, t("settings.confirm_remove").c_str(), t("settings.confirm_remove_desc").c_str(), dp(44),
                [&] { changed |= toggle("##confirm", &settings_.confirmRemove); });
+    settingRow(ico::Download, t("settings.updates").c_str(), t("settings.updates_desc").c_str(), dp(44), [&] {
+        if (toggle("##updates", &settings_.checkUpdates)) {
+            changed = true;
+            if (settings_.checkUpdates) checkUpdates(false);
+        }
+    });
     settingRow(ico::Globe, t("settings.translate").c_str(), t("settings.translate_desc").c_str(), dp(44),
                [&] { changed |= toggle("##translate", &settings_.translateDescriptions); });
     endCard();
@@ -133,6 +139,18 @@ void App::drawSettingsPage() {
         dl->AddText(fonts().small, fonts().small->FontSize, {pos.x + dp(84), pos.y + dp(38)}, col(p.textMuted), ver.c_str());
         ImGui::Dummy({0, dp(70)});
         mutedText(t("settings.about_body").c_str());
+        ImGui::Dummy({0, dp(10)});
+        const bool checking = updTask_ && !updTask_->install;
+        const char* label = checking ? t("update.checking").c_str() : t("update.check").c_str();
+        if (button(label, "##checkupd", Btn::Secondary, ico::Sync, !updTask_)) checkUpdates(true);
+        ImGui::SameLine(0, dp(10));
+        if (button("GitHub", "##github", Btn::Ghost, ico::Open)) openUrl(kRepoUrl);
+        ImGui::SameLine(0, dp(16));
+        ImGui::AlignTextToFramePadding();
+        ImGui::PushFont(fonts().small);
+        if (update_)
+            ImGui::TextColored(p.success, "%s", tr_.f("update.toast", {{"version", update_->version}}).c_str());
+        ImGui::PopFont();
     }
     endCard();
 

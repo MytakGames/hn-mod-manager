@@ -9,7 +9,9 @@
 #include "core/Game.h"
 #include "core/Localizer.h"
 #include "core/Mods.h"
+#include "core/Net.h"
 #include "core/Storage.h"
+#include "core/Updater.h"
 #include "core/Util.h"
 #include "core/Workshop.h"
 
@@ -266,6 +268,55 @@ int main() {
             }
             if (f.items.count("1")) CHECK(!f.items.at("1").found);
             CHECK(loadWorkshopCache(dir).count("3839839035") == 1);
+        }
+    }
+
+
+    // --- self-update ------------------------------------------------------------------------------
+    {
+        CHECK(compareVersions("2.1.0", "2.0.0") > 0);
+        CHECK(compareVersions("v2.0.0", "2.0") == 0);
+        CHECK(compareVersions("2.0.9", "2.0.10") < 0);
+        CHECK(compareVersions("10.0.0", "9.9.9") > 0);
+        CHECK(compareVersions("2.1.0-beta", "2.1.0") == 0);
+        CHECK(sha256Hex("abc") == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+        CHECK(sha256Hex("") == "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855");
+        CHECK(parseShaFile("BA7816BF8F01CFEA414140DE5DAE2223B00361A396177A9CB410FF61F20015AD  HNModManager.exe\r\n") ==
+              "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+        CHECK(parseShaFile("not a hash").empty());
+        const std::string rel = R"({"tag_name":"v2.1.0","html_url":"https://github.com/x/y/releases/tag/v2.1.0","draft":false,"prerelease":false,
+            "assets":[{"name":"HNModManager-2.1.0.zip","browser_download_url":"https://github.com/x/y/releases/download/v2.1.0/HNModManager-2.1.0.zip"},
+                      {"name":"HNModManager.exe","browser_download_url":"https://github.com/x/y/releases/download/v2.1.0/HNModManager.exe"},
+                      {"name":"HNModManager.exe.sha256","browser_download_url":"https://github.com/x/y/releases/download/v2.1.0/HNModManager.exe.sha256"}]})";
+        const auto u = parseRelease(rel);
+        CHECK(u && u->version == "2.1.0" && u->exeUrl.find("/HNModManager.exe") != std::string::npos &&
+              u->shaUrl.find(".sha256") != std::string::npos);
+        CHECK(!parseRelease(R"({"tag_name":"v2.1.0","assets":[]})"));          // no exe: not usable
+        CHECK(!parseRelease(R"({"tag_name":"v3.0.0","draft":true,"assets":[]})"));
+        CHECK(!parseRelease("<html>rate limited</html>"));
+        // replacing a file in use is what happens to the running exe: rename works, write to .new first
+        const fs::path dir = root / L"update";
+        const fs::path exe = dir / L"App.exe";
+        writeText(exe, "old version");
+        HANDLE inUse = CreateFileW(exe.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_DELETE, nullptr, OPEN_EXISTING, 0, nullptr);
+        const OpResult r = replaceExecutable(exe, "new version");
+        CHECK(r.ok);
+        CHECK(readFile(exe).value_or("") == "new version");
+        CHECK(readFile(fs::path(exe.wstring() + L".old")).value_or("") == "old version");
+        CHECK(!fs::exists(fs::path(exe.wstring() + L".new")));
+        if (inUse != INVALID_HANDLE_VALUE) CloseHandle(inUse);
+        // a second update while the first .old is still there
+        CHECK(replaceExecutable(exe, "newer version").ok);
+        CHECK(readFile(exe).value_or("") == "newer version");
+        // a folder that does not exist cannot take the update, and nothing is left behind
+        const OpResult bad = replaceExecutable(dir / L"missing" / L"sub" / L"App.exe", "x");
+        CHECK(!bad.ok && bad.error == "update_write");
+        // the live GitHub answer (skipped offline): parses, and is not older than this build
+        if (const auto body = net::get(kLatestReleaseApi, 4u << 20)) {
+            const auto live = parseRelease(*body);
+            std::printf("live GitHub release: %s\n", live ? live->version.c_str() : "(no exe asset yet)");
+            const auto c = checkForUpdate("0.0.1");
+            CHECK(c.ok);
         }
     }
 

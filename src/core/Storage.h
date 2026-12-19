@@ -21,6 +21,7 @@ struct Settings {
     bool confirmRemove = true;
     bool animations = true;
     bool compactCards = false;
+    bool checkUpdates = true;           // look for a newer release on GitHub at start
     bool translateDescriptions = true;  // Workshop descriptions in the UI language (machine translation)
     int accent = 0;                 // index into the accent presets
     std::vector<std::string> manualFolders;

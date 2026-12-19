@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(HNModManager VERSION 2.0.0 LANGUAGES CXX RC)
+project(HNModManager VERSION 2.1.0 LANGUAGES CXX RC)
 
 if(NOT WIN32)
     message(FATAL_ERROR "HN Mod Manager is for Windows 10/11 x64 only.")
@@ -47,6 +47,7 @@ add_executable(HNModManager WIN32
     src/core/Mods.cpp
     src/core/Net.cpp
     src/core/Workshop.cpp
+    src/core/Updater.cpp
     src/ui/Window.cpp
     src/ui/Theme.cpp
     src/ui/Widgets.cpp
@@ -64,7 +65,7 @@ target_include_directories(HNModManager SYSTEM PRIVATE third_party third_party/s
 target_compile_definitions(HNModManager PRIVATE
     UNICODE _UNICODE WIN32_LEAN_AND_MEAN NOMINMAX _WIN32_WINNT=0x0A00
     HN_VERSION="${PROJECT_VERSION}")
-target_link_libraries(HNModManager PRIVATE imgui_dx11 dwmapi comdlg32 shell32 ole32 shlwapi advapi32 uuid winhttp)
+target_link_libraries(HNModManager PRIVATE imgui_dx11 dwmapi comdlg32 shell32 ole32 shlwapi advapi32 uuid winhttp bcrypt)
 if(MSVC)
     target_compile_options(HNModManager PRIVATE /W4 /utf-8 /EHsc)
     target_link_options(HNModManager PRIVATE /MANIFEST:NO)
@@ -83,11 +84,12 @@ add_executable(hn_tests EXCLUDE_FROM_ALL
     src/core/Mods.cpp
     src/core/Net.cpp
     src/core/Workshop.cpp
+    src/core/Updater.cpp
     ${LOCALE_CPP})
 target_include_directories(hn_tests PRIVATE src)
 target_include_directories(hn_tests SYSTEM PRIVATE third_party)
 target_compile_definitions(hn_tests PRIVATE UNICODE _UNICODE WIN32_LEAN_AND_MEAN NOMINMAX _WIN32_WINNT=0x0A00)
-target_link_libraries(hn_tests PRIVATE shell32 ole32 shlwapi advapi32 uuid winhttp)
+target_link_libraries(hn_tests PRIVATE shell32 ole32 shlwapi advapi32 uuid winhttp bcrypt)
 if(NOT MSVC)
     target_compile_options(hn_tests PRIVATE -Wall -Wextra)
     target_link_options(hn_tests PRIVATE -static -static-libgcc -static-libstdc++)

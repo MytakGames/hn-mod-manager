@@ -84,6 +84,13 @@ bool App::init() {
         });
     }
     rebuildDpi();
+    {
+        wchar_t fake[32] = {};
+        if (GetEnvironmentVariableW(L"HN_FAKE_VERSION", fake, 32) > 0) version_ = toUtf8(fake);
+    }
+    cleanupAfterUpdate();
+    if (wcsstr(GetCommandLineW(), L"--updated"))
+        pushToast(tr_.f("update.done", {{"version", version_}}), ToastKind::Success, 6.0f);
     applyWorkshop(loadWorkshopCache(workshopCacheDir()));  // saved data first, Steam is asked in tick()
 
     if (settings_.lastPage == "installs") page_ = Page::Installs;
@@ -174,6 +181,33 @@ void App::tick() {
         requestRedraw();
     }
     if (!wsTask_ && now - lastWsCheck_ > 60.0) fetchWorkshopData(false);
+    // self-update: a finished check or download, and a check at start and every 6 hours
+    if (updTask_ && updTask_->done.load()) {
+        const std::shared_ptr<UpdateTask> task = std::move(updTask_);
+        if (task->install) {
+            if (task->result.ok) {
+                if (restartApp())
+                    closeAt_ = now + 0.05;  // the new copy waits for this one to close
+                else
+                    pushToast(t("update.restart"), ToastKind::Info, 8.0f);
+                update_.reset();
+            } else {
+                toastError(task->result);
+            }
+        } else if (!task->check.ok) {
+            if (task->manual) pushToast(t("update.offline"), ToastKind::Warning);
+        } else if (task->check.update) {
+            update_ = task->check.update;
+            if (task->manual || !updateAnnounced_)
+                pushToast(tr_.f("update.toast", {{"version", update_->version}}), ToastKind::Info, 6.0f);
+            updateAnnounced_ = true;
+        } else {
+            update_.reset();
+            if (task->manual) pushToast(t("update.up_to_date"), ToastKind::Success);
+        }
+        requestRedraw();
+    }
+    if (settings_.checkUpdates && !updTask_ && now - lastUpdateCheck_ > 6 * 3600.0) checkUpdates(false);
     // the game process (shows "running" and disables Play)
     if (now - lastProcessCheck_ > 2.0) {
         lastProcessCheck_ = now;
@@ -286,6 +320,7 @@ void App::drawSidebar() {
         navigate(Page::Mods);
     if (navItem("installs", t("nav.installs").c_str(), ico::Drive, page_ == Page::Installs, 0, 0))
         navigate(Page::Installs);
+    if (update_) drawUpdateCard();
 
     // bottom block: play card, settings, version
     const float bottom = dp(150) + dp(44) + dp(30);
@@ -576,6 +611,74 @@ void App::addMod(const std::string& id, const std::string& name) {
     refreshMods();
     fetchWorkshopData(true);  // title, image and description of the new mod
     pushToast(tr_.f("toast.added", {{"name", mods_.front().name}}), ToastKind::Success);
+}
+
+// --- self-update ---------------------------------------------------------------------------------
+
+void App::checkUpdates(bool manual) {
+    lastUpdateCheck_ = ImGui::GetTime();
+    if (updTask_) return;
+    auto task = std::make_shared<UpdateTask>();
+    task->manual = manual;
+    updTask_ = task;
+    std::thread([task, version = version_, hwnd = window_.hwnd()] {
+        task->check = checkForUpdate(version);
+        task->done.store(true);
+        PostMessageW(hwnd, WM_NULL, 0, 0);
+    }).detach();
+}
+
+void App::startUpdate() {
+    if (!update_ || updTask_) return;
+    auto task = std::make_shared<UpdateTask>();
+    task->install = true;
+    updTask_ = task;
+    std::thread([task, info = *update_, hwnd = window_.hwnd()] {
+        task->result = installUpdate(info);
+        task->done.store(true);
+        PostMessageW(hwnd, WM_NULL, 0, 0);
+    }).detach();
+}
+
+void App::drawUpdateCard() {
+    const Palette& p = palette();
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    ImGui::Dummy({0, dp(10)});
+    const ImVec2 cp = ImGui::GetCursorScreenPos();
+    const float w = ImGui::GetContentRegionAvail().x;
+    const ImVec2 cmx{cp.x + w, cp.y + dp(124)};
+    dl->AddRectFilled(cp, cmx, col(p.success, 0.10f), dp(14));
+    dl->AddRect(cp, cmx, col(p.success, 0.35f), dp(14));
+    drawIcon(dl, ico::Download, {cp.x + dp(24), cp.y + dp(24)}, dp(16), col(p.success));
+    ImFont* f = fonts().smallBold;
+    dl->AddText(f, f->FontSize, {cp.x + dp(40), cp.y + dp(15)}, col(p.text), t("update.available_title").c_str());
+    const std::string ver = tr_.f("app.version", {{"version", update_->version}});
+    dl->AddText(fonts().small, fonts().small->FontSize, {cp.x + dp(40), cp.y + dp(34)}, col(p.textMuted), ver.c_str());
+    // "what's new" link to the release page
+    ImGui::SetCursorScreenPos({cp.x + w - dp(14) - ImGui::CalcTextSize(t("update.whats_new").c_str()).x, cp.y + dp(34)});
+    ImGui::PushFont(fonts().small);
+    ImGui::PushStyleColor(ImGuiCol_Text, p.accent);
+    ImGui::TextUnformatted(t("update.whats_new").c_str());
+    ImGui::PopStyleColor();
+    ImGui::PopFont();
+    if (ImGui::IsItemHovered()) {
+        ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
+        const ImVec2 a = ImGui::GetItemRectMin(), b = ImGui::GetItemRectMax();
+        dl->AddLine({a.x, b.y}, b, col(p.accent));
+    }
+    if (ImGui::IsItemClicked()) openUrl(update_->pageUrl);
+    ImGui::SetCursorScreenPos({cp.x + dp(12), cp.y + dp(64)});
+    const bool busy = updTask_ && updTask_->install;
+    const char* label = busy ? t("update.downloading").c_str() : t("update.install").c_str();
+    if (button(label, "##update", Btn::Primary, busy ? nullptr : ico::Download, !busy && !jobActive_, w - dp(24), dp(46)))
+        startUpdate();
+    if (busy) {
+        const ImVec2 bmin = ImGui::GetItemRectMin(), bmax = ImGui::GetItemRectMax();
+        spinner(dl, {bmin.x + dp(22), (bmin.y + bmax.y) * 0.5f}, dp(8), IM_COL32_WHITE);
+        requestRedraw();
+    }
+    ImGui::SetCursorScreenPos({cp.x, cmx.y + dp(4)});
+    ImGui::Dummy({0, 0});
 }
 
 // --- Steam Workshop data ------------------------------------------------------------------------

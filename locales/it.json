@@ -136,7 +136,9 @@
     "restore_desc": "Rimette nell'elenco le mod predefinite che hai tolto.",
     "about_body": "Gestore delle mod di Hello Neighbor per Steam ed Epic Games. Non affiliato con tinyBuild o Dynamic Pixels. Le mod rimosse vanno nel Cestino e si possono recuperare.",
     "translate": "Traduci le descrizioni",
-    "translate_desc": "Mostra in italiano le descrizioni del Workshop tradotte e incluse nel manager. Sul Workshop restano invariate."
+    "translate_desc": "Mostra in italiano le descrizioni del Workshop tradotte e incluse nel manager. Sul Workshop restano invariate.",
+    "updates": "Aggiornamenti automatici",
+    "updates_desc": "All'avvio controlla su GitHub se c'è una nuova versione del mod manager."
   },
   "accent": {
     "blue": "Blu notte",
@@ -203,7 +205,10 @@
     "no_plugin": "In quella cartella non c'è una mod (manca il file .uplugin).",
     "zip": "Non riesco ad aprire {detail}.",
     "no_pak": "Non ho trovato file .pak nella mod.",
-    "remove": "Non riesco a rimuovere {detail}. Il gioco è aperto?"
+    "remove": "Non riesco a rimuovere {detail}. Il gioco è aperto?",
+    "update_download": "Non riesco a scaricare l'aggiornamento: controlla la connessione",
+    "update_verify": "L'aggiornamento scaricato non è valido, non l'ho installato",
+    "update_write": "Non posso scrivere nella cartella del programma ({detail}): scarica la nuova versione da GitHub"
   },
   "ws": {
     "unavailable": "Non più disponibile sul Workshop",
@@ -222,6 +227,19 @@
     "original": "Testo originale",
     "show_original": "Mostra originale",
     "show_translation": "Mostra traduzione"
+  },
+  "update": {
+    "available_title": "Nuova versione disponibile",
+    "install": "Aggiorna e riavvia",
+    "downloading": "Scaricamento…",
+    "whats_new": "Novità",
+    "check": "Cerca aggiornamenti",
+    "checking": "Controllo in corso…",
+    "up_to_date": "Hai già l'ultima versione",
+    "offline": "Non riesco a controllare gli aggiornamenti: controlla la connessione",
+    "toast": "Disponibile la versione {version}",
+    "done": "Aggiornato alla versione {version}",
+    "restart": "Aggiornamento installato: riapri HN Mod Manager per usarlo"
   },
   "workshop_text": {
     "3562040780": {

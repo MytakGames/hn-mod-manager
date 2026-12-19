@@ -95,6 +95,7 @@ Settings loadSettings() {
         read(j, "Animations", s.animations);
         read(j, "CompactCards", s.compactCards);
         read(j, "TranslateDescriptions", s.translateDescriptions);
+        read(j, "CheckUpdates", s.checkUpdates);
         read(j, "Accent", s.accent);
         read(j, "ManualFolders", s.manualFolders);
         read(j, "LastPage", s.lastPage);
@@ -124,6 +125,7 @@ bool saveSettings(const Settings& s) {
         {"Animations", s.animations},
         {"CompactCards", s.compactCards},
         {"TranslateDescriptions", s.translateDescriptions},
+        {"CheckUpdates", s.checkUpdates},
         {"Accent", s.accent},
         {"ManualFolders", s.manualFolders},
         {"LastPage", s.lastPage},

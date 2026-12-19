@@ -136,7 +136,9 @@
     "restore_desc": "Remet les mods par défaut que vous avez retirés de la liste.",
     "about_body": "Gestionnaire de mods pour Hello Neighbor sur Steam et Epic Games. Non affilié à tinyBuild ni à Dynamic Pixels. Les mods supprimés vont à la Corbeille et peuvent être restaurés.",
     "translate": "Traduire les descriptions",
-    "translate_desc": "Affiche les descriptions du Workshop traduites dans la langue du gestionnaire, quand une traduction est incluse. Le Workshop n’est pas modifié."
+    "translate_desc": "Affiche les descriptions du Workshop traduites dans la langue du gestionnaire, quand une traduction est incluse. Le Workshop n’est pas modifié.",
+    "updates": "Mises à jour automatiques",
+    "updates_desc": "Au démarrage, vérifie sur GitHub s'il existe une nouvelle version du gestionnaire."
   },
   "accent": {
     "blue": "Bleu nuit",
@@ -203,7 +205,10 @@
     "no_plugin": "Ce dossier ne contient aucun mod (pas de fichier .uplugin).",
     "zip": "Impossible d'ouvrir {detail}.",
     "no_pak": "Aucun fichier .pak trouvé dans le mod.",
-    "remove": "Impossible de supprimer {detail}. Le jeu est-il ouvert ?"
+    "remove": "Impossible de supprimer {detail}. Le jeu est-il ouvert ?",
+    "update_download": "Impossible de télécharger la mise à jour : vérifiez la connexion",
+    "update_verify": "La mise à jour téléchargée n'est pas valide, elle n'a pas été installée",
+    "update_write": "Impossible d'écrire dans le dossier du programme ({detail}) : téléchargez la nouvelle version sur GitHub"
   },
   "ws": {
     "unavailable": "N’est plus disponible sur le Workshop",
@@ -222,5 +227,18 @@
     "original": "Texte original",
     "show_original": "Voir l’original",
     "show_translation": "Voir la traduction"
+  },
+  "update": {
+    "available_title": "Nouvelle version disponible",
+    "install": "Mettre à jour et redémarrer",
+    "downloading": "Téléchargement…",
+    "whats_new": "Nouveautés",
+    "check": "Rechercher des mises à jour",
+    "checking": "Vérification…",
+    "up_to_date": "Vous avez la dernière version",
+    "offline": "Impossible de vérifier les mises à jour : vérifiez la connexion",
+    "toast": "La version {version} est disponible",
+    "done": "Mis à jour vers la version {version}",
+    "restart": "Mise à jour installée : rouvrez HN Mod Manager pour l'utiliser"
   }
 }

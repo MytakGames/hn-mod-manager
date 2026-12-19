@@ -136,7 +136,9 @@
     "restore_desc": "Puts back the default mods you removed from the list.",
     "about_body": "Mod manager for Hello Neighbor on Steam and Epic Games. Not affiliated with tinyBuild or Dynamic Pixels. Removed mods go to the Recycle Bin and can be restored.",
     "translate": "Translate descriptions",
-    "translate_desc": "Shows the Workshop descriptions translated into the manager's language, when a translation is included. The Workshop itself is not changed."
+    "translate_desc": "Shows the Workshop descriptions translated into the manager's language, when a translation is included. The Workshop itself is not changed.",
+    "updates": "Automatic updates",
+    "updates_desc": "At start, checks GitHub for a new version of the mod manager."
   },
   "accent": {
     "blue": "Midnight blue",
@@ -203,7 +205,10 @@
     "no_plugin": "That folder has no mod in it (no .uplugin file).",
     "zip": "Could not open {detail}.",
     "no_pak": "No .pak files found in the mod.",
-    "remove": "Could not remove {detail}. Is the game running?"
+    "remove": "Could not remove {detail}. Is the game running?",
+    "update_download": "Can't download the update: check your connection",
+    "update_verify": "The downloaded update is not valid, it was not installed",
+    "update_write": "Can't write to the program folder ({detail}): download the new version from GitHub"
   },
   "ws": {
     "unavailable": "No longer available on the Workshop",
@@ -222,5 +227,18 @@
     "original": "Original text",
     "show_original": "Show original",
     "show_translation": "Show translation"
+  },
+  "update": {
+    "available_title": "New version available",
+    "install": "Update and restart",
+    "downloading": "Downloading…",
+    "whats_new": "What's new",
+    "check": "Check for updates",
+    "checking": "Checking…",
+    "up_to_date": "You have the latest version",
+    "offline": "Can't check for updates: check your connection",
+    "toast": "Version {version} is available",
+    "done": "Updated to version {version}",
+    "restart": "Update installed: open HN Mod Manager again to use it"
   }
 }

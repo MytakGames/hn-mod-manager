@@ -14,6 +14,7 @@ Gestore di mod per **Hello Neighbor** (Steam ed Epic Games) · Mod manager for *
 - Titolo, immagine, descrizione, autore, iscritti e date di ogni mod arrivano dal Workshop di Steam (dati pubblici, nessun account). Senza internet usa i dati salvati.
 - Avvisa quando la copia del Workshop è più nuova di quella installata.
 - Le mod rimosse vanno nel Cestino, quindi si possono recuperare.
+- **Si aggiorna da solo:** quando esce una nuova versione su GitHub compare "Aggiorna e riavvia".
 - Lingue: italiano, English, Español, Français, Deutsch, Português, Русский.
 - Impostazioni, elenco delle mod e dati salvati: `%AppData%\HNModManager`.
 
@@ -27,6 +28,7 @@ Chiudi il gioco prima di installare o rimuovere mod. Al primo avvio Windows può
 - Title, picture, description, author, subscribers and dates of each mod come from the Steam Workshop (public data, no account). Offline it uses the saved data.
 - Tells you when the Workshop copy is newer than the installed one.
 - Removed mods go to the Recycle Bin and can be restored.
+- **Updates itself:** when a new version is out on GitHub, "Update and restart" appears.
 - Languages: Italiano, English, Español, Français, Deutsch, Português, Русский.
 
 Close the game before installing or removing mods. Windows may show "Windows protected your PC" on first launch because the exe is not signed: choose "More info" → "Run anyway".
@@ -43,7 +45,7 @@ cmake --build build
 build\hn_tests.exe
 ```
 
-`packaging\make_release.ps1` builds, runs the tests and writes the zip into `dist\`.
+`packaging\make_release.ps1` builds, runs the tests and writes the zip, `HNModManager.exe` and its `.sha256` into `dist\`. Upload all of them to the GitHub release: the self-update downloads the exe and checks it against the `.sha256`.
 
 ## Credits
 

@@ -13,6 +13,7 @@
 #include "core/Localizer.h"
 #include "core/Mods.h"
 #include "core/Storage.h"
+#include "core/Updater.h"
 #include "core/Workshop.h"
 #include "ui/Textures.h"
 #include "ui/Window.h"
@@ -67,6 +68,11 @@ private:
     // The description to show: the translation bundled with the manager for the UI language when there is
     // one for the current Workshop text, else the original. `translated` tells which.
     std::string modDescription(const ModStatus& s, bool* translated = nullptr, bool original = false) const;
+
+    // --- self-update from the GitHub releases (core/Updater) ---
+    void checkUpdates(bool manual);
+    void startUpdate();
+    void drawUpdateCard();
 
     // --- data ---
     void rescanInstalls(bool announce);
@@ -146,6 +152,20 @@ private:
     std::string detailId_;
     bool detailRequested_ = false;
     bool detailOriginal_ = false;   // details window shows the original description
+
+    // self-update: a check or a download on a detached thread
+    struct UpdateTask {
+        std::atomic<bool> done{false};
+        bool manual = false;
+        bool install = false;  // download + replace, else only the check
+        UpdateCheck check;
+        OpResult result;
+    };
+    std::shared_ptr<UpdateTask> updTask_;
+    std::optional<UpdateInfo> update_;  // a newer release
+    double lastUpdateCheck_ = -1e9;
+    bool updateAnnounced_ = false;
+    std::string version_ = HN_VERSION;  // HN_FAKE_VERSION overrides it (update tests)
 
     double lastScan_ = 0.0, lastProcessCheck_ = -10.0;
     bool gameRunning_ = false;

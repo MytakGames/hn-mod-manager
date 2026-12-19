@@ -1,4 +1,4 @@
-HN Mod Manager 2.0.0
+HN Mod Manager 2.1.0
 ====================
 
 ITALIANO
@@ -12,6 +12,7 @@ Non serve installare niente: avvia HNModManager.exe.
   Se hai anche la versione Steam con la mod scaricata basta un clic, altrimenti puoi installare
   da una cartella, da un file .zip o da file .pak.
 - Le mod rimosse vanno nel Cestino, quindi si possono recuperare.
+- Si aggiorna da solo: quando esce una nuova versione compare "Aggiorna e riavvia" (Impostazioni > Aggiornamenti automatici).
 - Chiudi il gioco prima di installare o rimuovere mod.
 - Titolo, immagine, descrizione, autore, iscritti e date di ogni mod arrivano dal Workshop di Steam
   (dati pubblici, nessun account richiesto). Clicca l'immagine o il nome di una mod per i dettagli.
@@ -30,6 +31,7 @@ Nothing to install: run HNModManager.exe.
   If you also own the Steam version with the mod downloaded it takes one click; otherwise install
   from a folder, a .zip file or .pak files.
 - Removed mods go to the Recycle Bin and can be restored.
+- Updates itself: when a new version is out, "Update and restart" appears (Settings > Automatic updates).
 - Close the game before installing or removing mods.
 - Title, picture, description, author, subscribers and dates of each mod come from the Steam Workshop
   (public data, no account needed). Click a mod's picture or name for its details.
