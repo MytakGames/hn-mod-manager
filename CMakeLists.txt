@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(HNModManager VERSION 2.1.0 LANGUAGES CXX RC)
+project(HNModManager VERSION 2.1.1 LANGUAGES CXX RC)
 
 if(NOT WIN32)
     message(FATAL_ERROR "HN Mod Manager is for Windows 10/11 x64 only.")

@@ -1,4 +1,4 @@
-HN Mod Manager 2.1.0
+HN Mod Manager 2.1.1
 ====================
 
 ITALIANO
@@ -17,7 +17,7 @@ Non serve installare niente: avvia HNModManager.exe.
 - Titolo, immagine, descrizione, autore, iscritti e date di ogni mod arrivano dal Workshop di Steam
   (dati pubblici, nessun account richiesto). Clicca l'immagine o il nome di una mod per i dettagli.
   Senza internet usa i dati salvati l'ultima volta.
-- Lingue: italiano, English, Español, Français, Deutsch, Português, Русский.
+- Lingue: italiano, English, EspaÃ±ol, FranÃ§ais, Deutsch, PortuguÃªs, Ð ÑƒÑÑÐºÐ¸Ð¹.
 - Impostazioni, elenco delle mod e copia dei dati del Workshop: %AppData%\HNModManager
 
 ENGLISH
@@ -36,7 +36,7 @@ Nothing to install: run HNModManager.exe.
 - Title, picture, description, author, subscribers and dates of each mod come from the Steam Workshop
   (public data, no account needed). Click a mod's picture or name for its details.
   Offline it uses the data saved last time.
-- Languages: Italiano, English, Español, Français, Deutsch, Português, Русский.
+- Languages: Italiano, English, EspaÃ±ol, FranÃ§ais, Deutsch, PortuguÃªs, Ð ÑƒÑÑÐºÐ¸Ð¹.
 - Settings, mod list and saved Workshop data: %AppData%\HNModManager
 
 Not affiliated with tinyBuild or Dynamic Pixels. Hello Neighbor is a trademark of its owners.

@@ -1,7 +1,7 @@
 # Italian versions of the Workshop descriptions, bundled into locales/it.json ("workshop_text").
 # Run tools/bundle_workshop_text.py after editing: it stores the fingerprint of the current
 # English text, so a translation is shown only while the Workshop description is unchanged.
-DISCORD = "Entra nel Discord: https://discord.gg/DfzXnqYzNA"
+DISCORD = "Entra nel Discord: https://discord.gg/DfzXnqYzNA\nHN Mod Manager (installa e gestisci le mie mod, Steam + Epic): https://github.com/MytakGames/hn-mod-manager"
 
 TEXT = {
 "3562040780": f"""Questa è una versione rimasterizzata del Test Field.
