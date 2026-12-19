@@ -1,6 +1,7 @@
 // Core tests: run against throw-away folders in %TEMP%, never the real game.
 #include <windows.h>
 
+#include <algorithm>
 #include <chrono>
 #include <cstdio>
 #include <fstream>
@@ -271,6 +272,27 @@ int main() {
         }
     }
 
+
+
+    // --- default mods released after the user's list was made ----------------------------------
+    {
+        // saveMods() writes into the data folder: a throw-away one, never the user's %AppData%
+        SetEnvironmentVariableW(L"HN_DATA_DIR", (root / L"data").c_str());
+        std::vector<ModEntry> list = {{"Stupid", "3682008684"}};  // a 2.1.0 user who removed nine
+        std::vector<std::string> known;                           // 2.1.0 settings: no KnownDefaults
+        CHECK(addNewDefaultMods(list, known) == 1);
+        CHECK(list.size() == 2 && list.front().workshopId == "3859099483");
+        CHECK(std::find(known.begin(), known.end(), "3859099483") != known.end());
+        list.erase(list.begin());                                  // the user removes it again
+        CHECK(addNewDefaultMods(list, known) == 0);                // not forced back
+        CHECK(list.size() == 1);
+        auto all = defaultMods();
+        std::vector<std::string> none;
+        CHECK(addNewDefaultMods(all, none) == 0);                  // fresh install: all already there
+        CHECK(defaultMods().front().workshopId == "3859099483");
+        CHECK(loadMods().size() == 2);  // saved (with the new mod) in the throw-away folder
+        SetEnvironmentVariableW(L"HN_DATA_DIR", nullptr);
+    }
 
     // --- self-update ------------------------------------------------------------------------------
     {

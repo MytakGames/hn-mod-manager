@@ -1,5 +1,7 @@
 #include "core/Storage.h"
 
+#include <algorithm>
+
 #include <cctype>
 #include <nlohmann/json.hpp>
 
@@ -28,6 +30,7 @@ void read(const json& j, const char* key, T& out) {
 
 std::vector<ModEntry> defaultMods() {
     return {
+        {"Hello_Anomaly", "3859099483"},
         {"Neighbor_Streamer", "3839839035"},  {"Car_Drive_Enhanced", "3817248264"},
         {"Alpha2ChaseMusic", "3765830901"},   {"OldArtChaseMusic", "3729216096"},
         {"TheRecRoomNeighbor", "3726044351"}, {"Stupid2", "3725444386"},
@@ -80,6 +83,26 @@ int restoreDefaultMods(std::vector<ModEntry>& mods) {
     return added;
 }
 
+int addNewDefaultMods(std::vector<ModEntry>& mods, std::vector<std::string>& known) {
+    if (known.empty())
+        known = {"3839839035", "3817248264", "3765830901", "3729216096", "3726044351",
+                 "3725444386", "3724738958", "3722678441", "3682008684", "3562040780"};
+    int added = 0;
+    const auto defaults = defaultMods();
+    for (auto it = defaults.rbegin(); it != defaults.rend(); ++it) {
+        if (std::find(known.begin(), known.end(), it->workshopId) != known.end()) continue;
+        known.push_back(it->workshopId);
+        bool present = false;
+        for (const auto& m : mods) present = present || m.workshopId == it->workshopId;
+        if (!present) {
+            mods.insert(mods.begin(), *it);
+            ++added;
+        }
+    }
+    if (added) saveMods(mods);
+    return added;
+}
+
 Settings loadSettings() {
     Settings s;
     const auto text = readFile(settingsFile());
@@ -98,6 +121,7 @@ Settings loadSettings() {
         read(j, "CheckUpdates", s.checkUpdates);
         read(j, "Accent", s.accent);
         read(j, "ManualFolders", s.manualFolders);
+        read(j, "KnownDefaults", s.knownDefaults);
         read(j, "LastPage", s.lastPage);
         read(j, "WindowWidth", s.windowWidth);
         read(j, "WindowHeight", s.windowHeight);
@@ -128,6 +152,7 @@ bool saveSettings(const Settings& s) {
         {"CheckUpdates", s.checkUpdates},
         {"Accent", s.accent},
         {"ManualFolders", s.manualFolders},
+        {"KnownDefaults", s.knownDefaults},
         {"LastPage", s.lastPage},
         {"WindowWidth", s.windowWidth},
         {"WindowHeight", s.windowHeight},

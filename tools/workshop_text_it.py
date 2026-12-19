@@ -4,6 +4,25 @@
 DISCORD = "Entra nel Discord: https://discord.gg/DfzXnqYzNA\nHN Mod Manager (installa e gestisci le mie mod, Steam + Epic): https://github.com/MytakGames/hn-mod-manager"
 
 TEXT = {
+"3859099483": """Hello Anomaly
+
+La casa del Vicino è diventata un gioco di anomalie!
+
+Mentre esplori, le cose in casa cambiano quando non guardi:
+• gli oggetti spariscono, fluttuano, si capovolgono, diventano giganti o si rimpiccioliscono
+• i mobili ruotano, si duplicano, diventano rossi, girano o si illuminano di rosso
+• a volte compare una copia immobile del Vicino... che ti segue con gli occhi
+
+Come si gioca
+• Scegli Hello Anomaly nel menu Mods, poi avvia l'Atto 1
+• Guarda l'anomalia e premi F per segnalarla: +1 punto
+• Segnalazione sbagliata: -1 punto e una breve attesa
+• Se ci sono 5 anomalie attive insieme la casa si resetta, perdi 3 punti e il Vicino inizia a darti la caccia
+• Obiettivo: segnala 15 anomalie
+
+Il Vicino mantiene TUTTO il suo comportamento normale: inseguimenti, trappole, tutto.
+
+Se trovi bug o qualcosa che non ti piace, dimmelo nei commenti!""",
 "3562040780": f"""Questa è una versione rimasterizzata del Test Field.
 Ora la porta principale si apre con una chiave che si trova in camera da letto.
 La porta del seminterrato ora si apre con la tessera magnetica e nel bagno adesso c'è una cosa...

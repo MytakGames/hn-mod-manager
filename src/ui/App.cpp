@@ -59,6 +59,9 @@ bool App::init() {
     tr_.setLanguage(settings_.language);
     setAnimationsEnabled(settings_.animations);
     mods_ = loadMods();
+    const size_t knownBefore = settings_.knownDefaults.size();
+    const int newMods = addNewDefaultMods(mods_, settings_.knownDefaults);
+    if (newMods > 0 || settings_.knownDefaults.size() != knownBefore) persist();
 
     if (!window_.create(L"HN Mod Manager", settings_.windowWidth, settings_.windowHeight,
                         settings_.maximized ? SW_SHOWMAXIMIZED : SW_SHOWNORMAL)) {
