@@ -30,7 +30,7 @@ void read(const json& j, const char* key, T& out) {
 
 std::vector<ModEntry> defaultMods() {
     return {
-        {"Hello_Anomaly", "3859099483"},
+        {"Hello_Architect", "3863726396"},      {"Hello_Anomaly", "3859099483"},
         {"Neighbor_Streamer", "3839839035"},  {"Car_Drive_Enhanced", "3817248264"},
         {"Alpha2ChaseMusic", "3765830901"},   {"OldArtChaseMusic", "3729216096"},
         {"TheRecRoomNeighbor", "3726044351"}, {"Stupid2", "3725444386"},

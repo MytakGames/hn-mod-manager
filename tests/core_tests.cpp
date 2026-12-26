@@ -280,17 +280,17 @@ int main() {
         SetEnvironmentVariableW(L"HN_DATA_DIR", (root / L"data").c_str());
         std::vector<ModEntry> list = {{"Stupid", "3682008684"}};  // a 2.1.0 user who removed nine
         std::vector<std::string> known;                           // 2.1.0 settings: no KnownDefaults
-        CHECK(addNewDefaultMods(list, known) == 1);
-        CHECK(list.size() == 2 && list.front().workshopId == "3859099483");
+        CHECK(addNewDefaultMods(list, known) == 2);
+        CHECK(list.size() == 3 && list.front().workshopId == "3863726396");
         CHECK(std::find(known.begin(), known.end(), "3859099483") != known.end());
         list.erase(list.begin());                                  // the user removes it again
         CHECK(addNewDefaultMods(list, known) == 0);                // not forced back
-        CHECK(list.size() == 1);
+        CHECK(list.size() == 2);
         auto all = defaultMods();
         std::vector<std::string> none;
         CHECK(addNewDefaultMods(all, none) == 0);                  // fresh install: all already there
-        CHECK(defaultMods().front().workshopId == "3859099483");
-        CHECK(loadMods().size() == 2);  // saved (with the new mod) in the throw-away folder
+        CHECK(defaultMods().front().workshopId == "3863726396");
+        CHECK(loadMods().size() == 3);  // saved (with the new mod) in the throw-away folder
         SetEnvironmentVariableW(L"HN_DATA_DIR", nullptr);
     }
 

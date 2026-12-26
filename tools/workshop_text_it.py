@@ -4,6 +4,51 @@
 DISCORD = "Entra nel Discord: https://discord.gg/DfzXnqYzNA\nHN Mod Manager (installa e gestisci le mie mod, Steam + Epic): https://github.com/MytakGames/hn-mod-manager"
 
 TEXT = {
+"3863726396": """Costruisci la tua casa del Vicino
+Scegli una figura, clicca sull'erba, premi PLAY ed entra. Hello Architect trasforma Hello Neighbor in un costruttore di case semplice, in mezzo a un quartiere vivo.
+
+Tre passi
+1. Clicca sull'erba: compare una stanza.
+2. Apri FURNITURE, scegli una figura e clicca dentro la stanza.
+3. Clicca PLAY e cammina nella tua casa. Premi B per tornare a costruire.
+
+Cosa puoi fare
+• Stanze, muri, pavimenti, tetti e scale su più piani, con 4 stanze già arredate.
+• 13 finestre, con o senza assi di legno. Quasi tutte sono le vere finestre del gioco e in PLAY si rompono.
+• Porte e finestre entrano nel muro: punta un muro e clicca. Tagliano il buco che serve e prendono il colore del muro.
+• Mobili, decorazioni, cucina e giardino: TV, radio, frigo e altri oggetti in PLAY funzionano come nel gioco.
+• Edit: sposta, gira, inclina, ridimensiona o duplica un oggetto, oppure rendilo invisibile, attraversabile o fallo cadere.
+• Pittura: 22 colori e carte da parati. Il tasto destro copia un colore.
+• Il Vicino: mettilo nella casa e incontralo in PLAY.
+• Un quartiere vivo intorno al terreno: strade, auto, case, chiesa, mulino. Preferisci altro? Scegli Grove, Alpine, Canyon o un terreno vuoto.
+• Griglia accesa o spenta, Undo per le ultime 20 modifiche e 3 case da salvare.
+
+Come si inizia
+Attiva Hello_Architect nel menu Mods e apri la mappa HelloArchitect.
+
+Tasti
+• Tasto sinistro / destro: metti / cancella
+• B: PLAY / torna a costruire
+• R: gira
+• Rotella: figura successiva
+• 1 - 0: apri i gruppi in basso
+• W A S D, tasto centrale, + -: muovi, gira e avvicina la telecamera
+• M, K, G, N: sposta, pittura, porta, Vicino
+• J, L: finestra successiva, assi sì / no
+• X, H: griglia sì / no, righe della griglia sì / no
+• Pag su, Pag giù: piano sopra / sotto
+• F: vola intorno
+• C, Tab: cambia scenario, nascondi il menu
+• Ctrl+Z: annulla
+• F5, F9, F1 F2 F3: salva, carica, scegli la casa
+
+Da sapere
+• Si salva a mano: clicca Save prima di uscire.
+• Le case restano solo sul tuo PC.
+• Il Vicino può aprire le porte e uscire di casa.
+• Lascia spazio libero intorno a porte e scale, così trova la strada.
+
+Fatta per Hello Neighbor (PC). Scrivimi nei commenti cosa vorresti costruire!""",
 "3859099483": """Hello Anomaly
 
 La casa del Vicino è diventata un gioco di anomalie!
