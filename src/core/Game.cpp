@@ -44,6 +44,12 @@ bool isHelloNeighbor(std::string name) {
 
 }  // namespace
 
+bool isGameRunning(const GameInstall& g) {
+    for (const fs::path& p : processPaths(kGameProcess))
+        if (p.empty() || isInside(p, g.dir)) return true;  // unknown folder: better to say it is open
+    return false;
+}
+
 bool GameInstall::sameAs(const GameInstall& o) const {
     return store == o.store && iequals(pathUtf8(dir.lexically_normal()), pathUtf8(o.dir.lexically_normal()));
 }

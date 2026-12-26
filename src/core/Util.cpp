@@ -176,20 +176,40 @@ std::vector<fs::path> pickFiles(void* owner, const std::wstring& title, const st
     return out;
 }
 
-bool isProcessRunning(const std::wstring& exeName) {
+std::vector<fs::path> processPaths(const std::wstring& exeName) {
+    std::vector<fs::path> out;
     HANDLE snap = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
-    if (snap == INVALID_HANDLE_VALUE) return false;
+    if (snap == INVALID_HANDLE_VALUE) return out;
     PROCESSENTRY32W pe{};
     pe.dwSize = sizeof(pe);
-    bool found = false;
     for (BOOL ok = Process32FirstW(snap, &pe); ok; ok = Process32NextW(snap, &pe)) {
-        if (_wcsicmp(pe.szExeFile, exeName.c_str()) == 0) {
-            found = true;
-            break;
+        if (_wcsicmp(pe.szExeFile, exeName.c_str()) != 0) continue;
+        fs::path path;
+        if (HANDLE proc = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pe.th32ProcessID)) {
+            std::wstring buf(32768, L'\0');
+            DWORD n = static_cast<DWORD>(buf.size());
+            if (QueryFullProcessImageNameW(proc, 0, buf.data(), &n)) path = buf.substr(0, n);
+            CloseHandle(proc);
         }
+        out.push_back(std::move(path));
     }
     CloseHandle(snap);
-    return found;
+    return out;
+}
+
+bool isInside(const fs::path& p, const fs::path& dir) {
+    if (p.empty() || dir.empty()) return false;
+    const auto clean = [](const fs::path& x) {
+        std::error_code ec;
+        fs::path c = fs::weakly_canonical(x, ec);
+        if (ec) c = x.lexically_normal();
+        std::wstring w = c.make_preferred().wstring();
+        while (w.size() > 3 && w.back() == L'\\') w.pop_back();
+        return w;
+    };
+    const std::wstring a = clean(p), b = clean(dir);
+    if (a.size() < b.size() || _wcsnicmp(a.c_str(), b.c_str(), b.size()) != 0) return false;
+    return a.size() == b.size() || b.back() == L'\\' || a[b.size()] == L'\\';
 }
 
 }  // namespace hn

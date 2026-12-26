@@ -294,6 +294,41 @@ int main() {
         SetEnvironmentVariableW(L"HN_DATA_DIR", nullptr);
     }
 
+    // --- which copy of the game is open: Steam and Epic share the exe name ----------------------
+    {
+        CHECK(isInside(L"D:\\Games\\Hello Neighbor\\HelloNeighbor\\x.exe", L"d:\\games\\hello neighbor\\"));
+        CHECK(isInside(L"D:/Games/A", L"D:\\Games\\A"));
+        CHECK(!isInside(L"D:\\Games\\Hello Neighbor 2\\x.exe", L"D:\\Games\\Hello Neighbor"));
+        CHECK(!isInside(L"D:\\Games", L"D:\\Games\\A"));
+        CHECK(!isInside(L"", L"D:\\Games"));
+        GameInstall steam, epic;
+        steam.store = Store::Steam;
+        epic.store = Store::Epic;
+        steam.dir = root / L"two" / L"steam" / L"Hello Neighbor";
+        epic.dir = root / L"two" / L"epic" / L"HelloNeighbor";
+        wchar_t sys[MAX_PATH];
+        GetSystemDirectoryW(sys, MAX_PATH);
+        for (const auto* g : {&steam, &epic}) {
+            const fs::path bin = g->dir / L"HelloNeighbor" / L"Binaries" / L"Win64";
+            fs::create_directories(bin);
+            fs::copy_file(fs::path(sys) / L"PING.EXE", bin / kGameProcess);
+        }
+        CHECK(!isGameRunning(steam) && !isGameRunning(epic));  // also true while the real game is open
+        std::wstring cmd = L"\"" + (epic.dir / L"HelloNeighbor" / L"Binaries" / L"Win64" / kGameProcess).wstring() +
+                           L"\" -n 60 127.0.0.1";
+        STARTUPINFOW si{};
+        si.cb = sizeof(si);
+        PROCESS_INFORMATION pi{};
+        CHECK(CreateProcessW(nullptr, cmd.data(), nullptr, nullptr, FALSE, CREATE_NO_WINDOW, nullptr, nullptr, &si, &pi));
+        CHECK(isGameRunning(epic));
+        CHECK(!isGameRunning(steam));
+        TerminateProcess(pi.hProcess, 0);
+        WaitForSingleObject(pi.hProcess, 5000);
+        CloseHandle(pi.hThread);
+        CloseHandle(pi.hProcess);
+        CHECK(!isGameRunning(epic));
+    }
+
     // --- self-update ------------------------------------------------------------------------------
     {
         CHECK(compareVersions("2.1.0", "2.0.0") > 0);

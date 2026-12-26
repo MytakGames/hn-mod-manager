@@ -39,6 +39,9 @@ std::optional<fs::path> workshopFolder(const std::string& workshopId);
 // A folder picked by the user: accepts the game folder or one of its subfolders.
 std::optional<GameInstall> installFromFolder(const fs::path& picked);
 
+// True when this copy of the game is open. Steam and Epic use the same exe name, so the folder decides.
+bool isGameRunning(const GameInstall& g);
+
 // Starts the game through its store (or the exe for a manual folder).
 bool launchGame(const GameInstall& g, std::string& error);
 

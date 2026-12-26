@@ -79,6 +79,7 @@ private:
     void refreshMods();
     const GameInstall* game() const;
     void selectInstall(int index);
+    void checkGameRunning();  // is the selected copy of the game open?
     std::string storeName(Store s) const;
     ImVec4 storeColor(Store s) const;
     int installedCount() const;

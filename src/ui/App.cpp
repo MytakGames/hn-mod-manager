@@ -214,11 +214,7 @@ void App::tick() {
     // the game process (shows "running" and disables Play)
     if (now - lastProcessCheck_ > 2.0) {
         lastProcessCheck_ = now;
-        const bool running = isProcessRunning(kGameProcess);
-        if (running != gameRunning_) {
-            gameRunning_ = running;
-            requestRedraw();
-        }
+        checkGameRunning();
     }
     // auto refresh: picks up Steam downloads and changes made in Explorer (scanned on a worker thread)
     if (scanJob_.valid() && scanJob_.wait_for(std::chrono::seconds(0)) == std::future_status::ready) {
@@ -453,6 +449,15 @@ void App::refreshMods() {
     others_.clear();
     if (const GameInstall* g = game()) others_ = scanOtherMods(statuses_, *g);
     lastScan_ = ImGui::GetCurrentContext() ? ImGui::GetTime() : 0.0;
+    checkGameRunning();  // the selected game may have changed
+}
+
+void App::checkGameRunning() {
+    const GameInstall* g = game();
+    const bool running = g && isGameRunning(*g);
+    if (running == gameRunning_) return;
+    gameRunning_ = running;
+    requestRedraw();
 }
 
 void App::selectInstall(int index) {
@@ -521,7 +526,7 @@ void App::runJob(const std::string& modId, std::string doneKey, std::function<Op
         pushToast(t("toast.busy"), ToastKind::Warning);
         return;
     }
-    gameRunning_ = isProcessRunning(kGameProcess);
+    checkGameRunning();
     if (gameRunning_) {
         pushToast(t("toast.game_running"), ToastKind::Warning, 6.0f);
         return;

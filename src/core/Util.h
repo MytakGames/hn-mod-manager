@@ -34,6 +34,10 @@ std::optional<fs::path> pickFolder(void* owner, const std::wstring& title);
 std::vector<fs::path> pickFiles(void* owner, const std::wstring& title, const std::wstring& filterName,
                                 const std::wstring& pattern);
 
-bool isProcessRunning(const std::wstring& exeName);
+// Full paths of the running processes with this exe name. An empty path = running, but Windows does not
+// let us read where from.
+std::vector<fs::path> processPaths(const std::wstring& exeName);
+// True when `p` is `dir` or lies below it (upper/lower case ignored, links resolved when they exist).
+bool isInside(const fs::path& p, const fs::path& dir);
 
 }  // namespace hn
