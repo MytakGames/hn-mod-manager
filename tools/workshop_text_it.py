@@ -127,58 +127,37 @@ Sostienimi
 
 Se ti piacciono le mie mod, puoi sostenermi su Ko-fi: ko-fi.com/mytakgames
 
-Neighbor Streamer — il Vicino è IN DIRETTA!
+Neighbor Streamer: il Vicino è IN LIVE!
 
-Il Vicino è diventato un content creator. Mentre cerchi di entrare in casa sua, lui è in diretta dalla sua postazione da gaming in camera da letto, con chat, spettatori, donazioni e facecam in tempo reale. Anche la sua chat ti tiene d'occhio... e fa la spia.
+Il Vicino adesso fa lo streamer. Mentre provi a entrare in casa sua, lui è in live dalla camera da letto: chat, spettatori, donazioni, facecam. La sua chat vede anche te... e farà la spia.
 
-Caratteristiche
-• Overlay della live sul tuo schermo: indicatore LIVE, contatore degli spettatori, chat finta che scorre e avvisi delle donazioni.
-• Facecam in tempo reale: una telecamera dal vivo sulla faccia del Vicino, mostrata nell'overlay e sul suo monitor.
-• Postazione da gaming in camera da letto: scrivania modellata su misura, PC con luci RGB, monitor con webcam, microfono e cuffie RGB.
-• Il monitor funziona: mostra una scena di Hello Neighbor in pixel art più l'overlay della live, aggiornati in diretta.
-• Cuffie in testa: quando è seduto al PC porta le cuffie. Quando si alza, se le toglie.
-• La chat reagisce a quello che fai: nasconderti in un armadio, sotto il letto, dietro una scatola, rompere una finestra, salire su una scala, scivolare su una banana, trappole, farti prendere... la chat vede tutto e il Vicino ne parla con loro.
-• "Chat, c'è qualcuno in casa?" — quando entri, la chat dà l'allarme: lui molla la live e viene a cercarti. Quando le acque si calmano torna al PC e riparte in diretta.
+La live
+• In tutti gli atti, con overlay, facecam e una chat che reagisce a quello che fai.
+• Donazioni con effetti veri: balla, diventa gigante, cucina, fa i salti mortali, controlla l'armadio dove sei nascosto...
+• Scrivi in chat: chiedigli qualcosa, oppure raccontagli bugie.
+• La tua live nell'Atto 1: guadagna soldi e spendili nel Negozio degli Scherzi: pizza, bucce di banana, cuscino scoreggione, feste finte.
+• Eventi in live: ruota della sfortuna, sondaggi, karaoke, pioggia di papere, un fan che si infila in casa.
+• Il suo PC e il tuo, con app e minigiochi.
+• Diventa il Vicino: prendi il ragazzino prima che rubi la chiave 3 volte.
+• Un quartiere invernale: neve, luci e addobbi. Puoi spegnere tutto.
 
-Richieste con donazione (19 azioni)
+Lingue
 
-Ogni tanto uno spettatore fa una donazione e chiede qualcosa, e il Vicino lo fa davvero nel gioco:
-• Balletto / balletto della vittoria
-• Salta 3 volte
-• Vai a controllare il giardino
-• Verso del corvo
-• Girati ("c'è qualcuno dietro di te!")
-• Pausa spuntino in cucina
-• Togliti le cuffie e ascolta la casa
-• Vai a letto
-• Corri più veloce che puoi
-• Salto mortale all'indietro
-• Gira come una trottola
-• Diventa gigante
-• Diventa minuscolo
-• Rallentatore
-• Super salto
-• Guarda la TV in salotto
-• Vai a cercare il ragazzo
-• Sfida della statua
-• Relax sul divano
-
-Alcune richieste lo allontanano dal PC: il momento perfetto per intrufolarti!
+English, Italiano, Español, Français, Deutsch, Português, Русский. Voci in inglese e in italiano.
 
 Come si gioca
-• Iscriviti, attiva la mod in Hello Neighbor e gioca l'Atto 1.
-• Dopo l'intro il Vicino va al PC in camera da letto e inizia la live.
-• Sfrutta le donazioni e la chat per scegliere il momento giusto... e non farti vedere.
+• Iscriviti, apri Hello Neighbor, scegli Modding nel menu principale e seleziona Neighbor Streamer.
+• Inizia una nuova partita. In gioco premi O per il menu della mod, T per scrivere in chat, B per il negozio.
+• Con molte altre mod installate il menu principale può sembrare quello normale e la mod non parte: togline qualcuna e riprova.
 
-Note
-• Per ora la postazione da streaming c'è solo nell'Atto 1.
-• Tutti i nomi, i messaggi e le donazioni della chat sono finti e generati nel gioco.
-
-Goditi la live, e non dimenticare di mettere like e iscriverti!
+Da sapere
+• Nomi, messaggi e donazioni della chat sono finti e creati dal gioco.
+• La mod ha qualche piccolo spavento e qualche parolaccia.
 
 {DISCORD}
 
 Crediti
 
+Mod di dotBL0t.
 Modello del terreno innevato: "Ground Snow 1" di Alex Fedorov (avarice999) su Sketchfab, con licenza CC BY 4.0. Modificato per la mod (ritagliato, ridotto e schiarito).""",
 }
