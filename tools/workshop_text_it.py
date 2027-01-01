@@ -4,8 +4,16 @@
 DISCORD = "Entra nel Discord: https://discord.gg/DfzXnqYzNA\nHN Mod Manager (installa e gestisci le mie mod, Steam + Epic): https://github.com/MytakGames/hn-mod-manager"
 
 TEXT = {
-"3863726396": """Costruisci la tua casa del Vicino
+"3863726396": """Costruisci la tua casa del Vicino. Poi trasformala in un gioco.
+
 Scegli una figura, clicca sull'erba, premi PLAY ed entra. Hello Architect trasforma Hello Neighbor in un costruttore di case semplice, in mezzo a un quartiere vivo.
+
+Novità della 1.1
+• Editor delle cutscene con la linea del tempo: riprese, sottotitoli, il Vicino e il ragazzo come attori, musica, suoni del gioco ed effetti.
+• Quattro livelli: casa, cantina, tunnel e sogno, collegati da botole e scalette.
+• Crea una storia: punto di partenza, chiavi da trovare, lettere da leggere, un'uscita e il tuo finale.
+• Storia di esempio: un'avventura completa in una casa grande, da giocare e da smontare. Apri STORY e clicca Example story.
+• 27 oggetti nuovi e una telecamera più facile.
 
 Tre passi
 1. Clicca sull'erba: compare una stanza.
@@ -14,25 +22,27 @@ Tre passi
 
 Cosa puoi fare
 • Stanze, muri, pavimenti, tetti e scale su più piani, con 4 stanze già arredate.
-• 13 finestre, con o senza assi di legno. Quasi tutte sono le vere finestre del gioco e in PLAY si rompono.
+• 13 finestre, con o senza assi di legno. In PLAY si rompono.
 • Porte e finestre entrano nel muro: punta un muro e clicca. Tagliano il buco che serve e prendono il colore del muro.
-• Mobili, decorazioni, cucina e giardino: TV, radio, frigo e altri oggetti in PLAY funzionano come nel gioco.
+• Mobili, decorazioni, cucina, giardino e oggetti: TV, radio, frigo e altri in PLAY funzionano come nel gioco.
 • Edit: sposta, gira, inclina, ridimensiona o duplica un oggetto, oppure rendilo invisibile, attraversabile o fallo cadere.
-• Pittura: 22 colori e carte da parati. Il tasto destro copia un colore.
+• Pittura: 22 colori e carte da parati.
 • Il Vicino: mettilo nella casa e incontralo in PLAY.
-• Un quartiere vivo intorno al terreno: strade, auto, case, chiesa, mulino. Preferisci altro? Scegli Grove, Alpine, Canyon o un terreno vuoto.
-• Griglia accesa o spenta, Undo per le ultime 20 modifiche e 3 case da salvare.
+• Un quartiere vivo intorno al terreno, oppure Grove, Alpine, Canyon o un terreno vuoto.
+• Undo per le ultime 20 modifiche e 3 case da salvare.
 
 Come si inizia
 Attiva Hello_Architect nel menu Mods e apri la mappa HelloArchitect.
 
 Tasti
-• Tasto sinistro / destro: metti / cancella
+• Tasto sinistro / destro breve: metti / cancella
+• Tasto destro tenuto premuto: guardati intorno
+• Rotella: zoom
+• Ctrl + rotella: figura successiva
+• W A S D: muovi la telecamera
 • B: PLAY / torna a costruire
 • R: gira
-• Rotella: figura successiva
 • 1 - 0: apri i gruppi in basso
-• W A S D, tasto centrale, + -: muovi, gira e avvicina la telecamera
 • M, K, G, N: sposta, pittura, porta, Vicino
 • J, L: finestra successiva, assi sì / no
 • X, H: griglia sì / no, righe della griglia sì / no
@@ -42,11 +52,18 @@ Tasti
 • Ctrl+Z: annulla
 • F5, F9, F1 F2 F3: salva, carica, scegli la casa
 
+Editor delle cutscene
+• Apri STORY e clicca CUTSCENE EDITOR. Scegli INTRO, SCENE o ENDING. Una scena ha bisogno di uno Scene spot nella casa: parte quando ci cammini sopra.
+• Vola con W A S D, tieni premuto il tasto destro per guardare, clicca + CAMERA: quella è una ripresa.
+• Clicca + sulle altre piste per aggiungere testi, attori, suoni, musica ed effetti.
+• Trascina un blocco per spostarlo, tira i bordi per allungarlo. Spazio = avvia, Canc = togli, Ctrl+Z = annulla.
+• WATCH la mostra a tutto schermo. DONE torna a costruire. Poi salva la casa.
+
 Da sapere
 • Si salva a mano: clicca Save prima di uscire.
-• Le case restano solo sul tuo PC.
-• Il Vicino può aprire le porte e uscire di casa.
-• Lascia spazio libero intorno a porte e scale, così trova la strada.
+• Le case restano solo sul tuo PC. Le case fatte con la prima versione si aprono ancora.
+• Le porte si aprono verso di te: stai un passo indietro.
+• Lascia spazio libero intorno a porte e scale, così il Vicino trova la strada.
 
 Fatta per Hello Neighbor (PC). Scrivimi nei commenti cosa vorresti costruire!""",
 "3859099483": """Hello Anomaly
