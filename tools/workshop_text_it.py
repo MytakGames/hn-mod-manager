@@ -144,6 +144,7 @@ La live
 Lingue
 
 English, Italiano, Español, Français, Deutsch, Português, Русский. Voci in inglese e in italiano.
+Per cambiare lingua: inizia a giocare, premi O (durante il gioco, non nel menu principale) e scegli Lingua.
 
 Come si gioca
 • Iscriviti, apri Hello Neighbor, scegli Modding nel menu principale e seleziona Neighbor Streamer.
